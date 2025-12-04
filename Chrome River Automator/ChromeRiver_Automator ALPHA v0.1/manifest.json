@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Darren's Chrome River Expense Automator",
+  "version": "0.1",
+  "description": "Automates Chrome River expense form fields using receipt data analysis.",
+
+  "action": {
+    "default_title": "Run Expense Automation",
+    "default_icon": {
+      "32": "images/icon32.png" 
+    }
+  },
+  
+  // New: Define the background service worker
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  // The content script is injected dynamically, so it requires 'scripting' permission.
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "notifications" 
+  ],
+  
+  "host_permissions": [
+    "*://app.eu1.chromeriver.com/*",
+    "https://generativelanguage.googleapis.com/"
+  ]
+}
